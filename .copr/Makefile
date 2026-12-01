@@ -4,7 +4,7 @@ TOP = $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
 RPMTOPDIR=$(TOP)/rpmbuild
 SOURCEDIR=$(RPMTOPDIR)/SOURCES
 SPECDIR=$(RPMTOPDIR)/SPECS
-SPECFILE=$(SPECDIR)/vespa-ann-benchmark-$(VESPA_VERSION).spec
+SPECFILE=$(SPECDIR)/vespa-ann-benchmark.spec
 
 deps:
 	dnf install -y git rpmdevtools

@@ -11,11 +11,7 @@ VERSION="$1"
 mkdir -p ~/rpmbuild/{SOURCES,SPECS}
 git archive --format=tar.gz --prefix=vespa-ann-benchmark-$VERSION/ -o ~/rpmbuild/SOURCES/vespa-ann-benchmark-$VERSION.tar.gz HEAD
 
-DIST_FILE="dist/vespa-ann-benchmark.spec"
-# When checking out relase tags, the vespa-ann-benchmark.spec is in the source root folder. This is a workaround to be able to build rpms from a release tag.
-if [ ! -e "$DIST_FILE" ]; then
-  DIST_FILE="vespa-ann-benchmark.spec"
-fi
+DIST_FILE="dist/vespa-ann-benchmark.spec.tmpl"
 
-sed -e "s,_VESPA_VERSION_,$VERSION,"  < "$DIST_FILE" > ~/rpmbuild/SPECS/vespa-ann-benchmark-$VERSION.spec
+sed -e "s,_VESPA_VERSION_,$VERSION,"  < "$DIST_FILE" > ~/rpmbuild/SPECS/vespa-ann-benchmark.spec
 
